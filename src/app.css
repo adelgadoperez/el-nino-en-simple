@@ -145,6 +145,7 @@ section.block:last-of-type { border-bottom: 0; }
 .dep-levels div { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
 .rivers { display: flex; flex-wrap: wrap; gap: 6px; }
 .rivers span { font-size: .85rem; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+.rivers small { color: var(--muted); font-size: .78rem; }
 .note { font-size: .82rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
 
 /* Pronóstico */

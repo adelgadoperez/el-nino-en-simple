@@ -38,6 +38,51 @@
     calor: { nombre: "Calor", alto: "var(--lv-alto)", medio: "var(--lv-medio)", altoTxt: "Calor muy alto", medioTxt: "Calor alto" }
   };
   var NOMBRES_DEP = { "AMAZONAS": "Amazonas", "ANCASH": "Áncash", "APURIMAC": "Apurímac", "AREQUIPA": "Arequipa", "AYACUCHO": "Ayacucho", "CAJAMARCA": "Cajamarca", "CALLAO": "Callao", "CUSCO": "Cusco", "HUANCAVELICA": "Huancavelica", "HUANUCO": "Huánuco", "ICA": "Ica", "JUNIN": "Junín", "LA LIBERTAD": "La Libertad", "LAMBAYEQUE": "Lambayeque", "LIMA": "Lima", "LORETO": "Loreto", "MADRE DE DIOS": "Madre de Dios", "MOQUEGUA": "Moquegua", "PASCO": "Pasco", "PIURA": "Piura", "PUNO": "Puno", "SAN MARTIN": "San Martín", "TACNA": "Tacna", "TUMBES": "Tumbes", "UCAYALI": "Ucayali" };
+  // Ríos del Perú → departamento(s) por donde corren. Solo sirve para ubicar en el mapa los ríos que nombra el comunicado; nunca agrega ríos que el comunicado no menciona.
+  var RIO_DEP = {
+    "zarumilla": ["Zarumilla", "TUMBES"], "tumbes": ["Tumbes", "TUMBES"], "chira": ["Chira", "PIURA"], "piura": ["Piura", "PIURA"],
+    "la leche": ["La Leche", "LAMBAYEQUE"], "motupe": ["Motupe", "LAMBAYEQUE"], "chancay-lambayeque": ["Chancay-Lambayeque", "LAMBAYEQUE", "CAJAMARCA"], "reque": ["Reque", "LAMBAYEQUE"], "zana": ["Zaña", "LAMBAYEQUE", "CAJAMARCA"],
+    "jequetepeque": ["Jequetepeque", "LA LIBERTAD", "CAJAMARCA"], "chicama": ["Chicama", "LA LIBERTAD"], "moche": ["Moche", "LA LIBERTAD"], "viru": ["Virú", "LA LIBERTAD"], "chao": ["Chao", "LA LIBERTAD"],
+    "santa": ["Santa", "ANCASH", "LA LIBERTAD"], "lacramarca": ["Lacramarca", "ANCASH"], "nepena": ["Nepeña", "ANCASH"], "casma": ["Casma", "ANCASH"], "huarmey": ["Huarmey", "ANCASH"], "fortaleza": ["Fortaleza", "ANCASH", "LIMA"],
+    "pativilca": ["Pativilca", "LIMA", "ANCASH"], "supe": ["Supe", "LIMA"], "huaura": ["Huaura", "LIMA"], "chancay-huaral": ["Chancay-Huaral", "LIMA"], "chillon": ["Chillón", "LIMA", "CALLAO"], "rimac": ["Rímac", "LIMA", "CALLAO"],
+    "lurin": ["Lurín", "LIMA"], "mala": ["Mala", "LIMA"], "omas": ["Omas", "LIMA"], "canete": ["Cañete", "LIMA"],
+    "san juan": ["San Juan", "ICA"], "pisco": ["Pisco", "ICA", "HUANCAVELICA"], "ica": ["Ica", "ICA"], "grande": ["Grande", "ICA"], "acari": ["Acarí", "AREQUIPA"], "yauca": ["Yauca", "AREQUIPA", "AYACUCHO"],
+    "ocona": ["Ocoña", "AREQUIPA"], "camana": ["Camaná", "AREQUIPA"], "majes": ["Majes", "AREQUIPA"], "colca": ["Colca", "AREQUIPA"], "chili": ["Chili", "AREQUIPA"], "quilca": ["Quilca", "AREQUIPA"], "tambo": ["Tambo", "AREQUIPA", "MOQUEGUA"],
+    "moquegua": ["Moquegua", "MOQUEGUA"], "osmore": ["Osmore", "MOQUEGUA"], "ilo": ["Ilo", "MOQUEGUA"], "locumba": ["Locumba", "TACNA"], "sama": ["Sama", "TACNA"], "caplina": ["Caplina", "TACNA"],
+    "vilcanota": ["Vilcanota", "CUSCO"], "urubamba": ["Urubamba", "CUSCO"], "apurimac": ["Apurímac", "APURIMAC", "CUSCO", "AYACUCHO"], "pampas": ["Pampas", "AYACUCHO", "APURIMAC"], "mantaro": ["Mantaro", "JUNIN", "HUANCAVELICA", "AYACUCHO"],
+    "huallaga": ["Huallaga", "HUANUCO", "SAN MARTIN", "LORETO"], "maranon": ["Marañón", "LORETO", "AMAZONAS", "CAJAMARCA"], "ucayali": ["Ucayali", "UCAYALI", "LORETO"], "amazonas": ["Amazonas", "LORETO"],
+    "napo": ["Napo", "LORETO"], "putumayo": ["Putumayo", "LORETO"], "madre de dios": ["Madre de Dios", "MADRE DE DIOS"], "inambari": ["Inambari", "MADRE DE DIOS", "PUNO"], "tambopata": ["Tambopata", "MADRE DE DIOS"],
+    "ramis": ["Ramis", "PUNO"], "ilave": ["Ilave", "PUNO"], "coata": ["Coata", "PUNO"], "huancane": ["Huancané", "PUNO"], "crisnejas": ["Crisnejas", "CAJAMARCA"], "cajamarquino": ["Cajamarquino", "CAJAMARCA"]
+  };
+  function sinTilde(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+  function nombreRio(t) { return String(t || "").replace(/^\s*r[ií]os?\s+/i, "").trim(); }
+  // Lista de ríos del comunicado como [{nombre, deps}], aceptando el formato antiguo (solo nombres).
+  function riosLista(lista) {
+    var out = [], vistos = {};
+    (Array.isArray(lista) ? lista : []).forEach(function (r) {
+      var nombre = nombreRio(typeof r === "string" ? r : r && r.nombre); if (!nombre) return;
+      var deps = (r && Array.isArray(r.deps) ? r.deps : []).map(function (d) { return sinTilde(d).toUpperCase(); }).filter(function (d) { return NOMBRES_DEP[d]; });
+      var t = RIO_DEP[sinTilde(nombre)];
+      if (!deps.length && t) deps = t.slice(1);
+      var key = sinTilde(nombre);
+      if (vistos[key]) { deps.forEach(function (d) { if (vistos[key].deps.indexOf(d) < 0) vistos[key].deps.push(d); }); return; }
+      vistos[key] = { nombre: t ? t[0] : nombre, deps: deps }; out.push(vistos[key]);
+    });
+    return out;
+  }
+  // Ríos por departamento: los de la lista del comunicado y los que nombra la nota de ese departamento.
+  function riosDe(dep) {
+    var res = [], ya = {};
+    function add(n) { var k = sinTilde(n); if (!ya[k]) { ya[k] = 1; res.push(n); } }
+    riosLista(B.rios_vigilar).forEach(function (r) { if (r.deps.indexOf(dep) >= 0) add(r.nombre); });
+    var nota = sinTilde(((B.mapa || {}).notas || {})[dep]);
+    (nota.match(/\brios?\s[^.;]*/g) || []).forEach(function (seg) {
+      Object.keys(RIO_DEP).forEach(function (k) {
+        if (RIO_DEP[k].indexOf(dep) > 0 && new RegExp("(^|[^a-z])" + k.replace(/-/g, "\\-") + "([^a-z]|$)").test(seg.slice(3))) add(RIO_DEP[k][0]);
+      });
+    });
+    return res;
+  }
 
   var PUBLICOS = {
     hogar: { nombre: "Mi hogar", antes: [
@@ -261,7 +306,7 @@
 
   function mapaHTML() {
     var segs = Object.keys(CAPAS).map(function (k) { return '<button type="button" data-capa="' + k + '" aria-pressed="' + (ui.capa === k) + '">' + CAPAS[k].nombre + "</button>"; }).join("");
-    var rios = (B.rios_vigilar || []).length ? '<div><h3 style="margin-bottom:8px">Ríos a vigilar</h3><div class="rivers">' + B.rios_vigilar.map(function (r) { return "<span>Río " + esc(r) + "</span>"; }).join("") + "</div></div>" : "";
+    var rios = '<div id="rios-box"></div>';
     return '<section class="block" id="mapa"><div class="wrap"><div class="sec-head"><div class="eyebrow">Mapa</div><h2>¿Qué zonas deben estar más atentas?</h2><p>Toca tu departamento para ver qué dice el comunicado sobre él.</p></div>' +
       '<div class="map-grid"><div><div class="seg" role="group" aria-label="Tema del mapa">' + segs + '</div><div class="map-box"><svg id="peru" viewBox="0 0 ' + PERU_PROJ.W + " " + PERU_PROJ.H + '" role="img" aria-label="Mapa del Perú por departamentos"></svg></div><div class="legend" id="legend"></div></div>' +
       '<div style="display:grid;gap:16px"><div class="dep-info" id="dep-info"></div>' + rios +
@@ -280,12 +325,26 @@
   }
   function pintarDep() {
     var box = $("#dep-info"); if (!box) return;
+    pintarRios();
     var k = ui.dep;
     if (!k) { box.innerHTML = '<h3>Elige un departamento</h3><p class="muted">Toca el mapa para ver el nivel de atención en lluvias, falta de agua y calor.</p>'; return; }
     var m = B.mapa || {}, txt = { alto: "Alta", medio: "Media" };
     var rows = Object.keys(CAPAS).map(function (c) { var lv = (m[c] || {})[k]; return "<div><span>" + CAPAS[c].nombre + "</span><strong>" + (txt[lv] || "Sin señal especial") + "</strong></div>"; }).join("");
     var nota = (m.notas || {})[k];
     box.innerHTML = '<div class="eyebrow">Departamento</div><h3>' + esc(NOMBRES_DEP[k] || k) + '</h3><div class="dep-levels">' + rows + "</div>" + (nota ? "<p>" + esc(nota) + "</p>" : "");
+  }
+  function pintarRios() {
+    var box = $("#rios-box"); if (!box) return;
+    var k = ui.dep, chip = function (n, d) { return "<span>Río " + esc(n) + (d ? " <small>" + esc(d) + "</small>" : "") + "</span>"; };
+    if (!k) {
+      var todos = riosLista(B.rios_vigilar);
+      box.innerHTML = todos.length ? '<h3 style="margin-bottom:8px">Ríos a vigilar</h3><div class="rivers">' + todos.map(function (r) { return chip(r.nombre, r.deps.map(function (d) { return NOMBRES_DEP[d]; }).join(", ")); }).join("") + '</div><p class="muted small" style="margin-top:8px">Toca un departamento para ver solo sus ríos.</p>' : "";
+      return;
+    }
+    var rs = riosDe(k), nom = NOMBRES_DEP[k] || k;
+    box.innerHTML = '<h3 style="margin-bottom:8px">Ríos a vigilar en ' + esc(nom) + "</h3>" + (rs.length
+      ? '<div class="rivers">' + rs.map(function (n) { return chip(n); }).join("") + "</div>"
+      : '<p class="muted small">El comunicado no nombra ríos de ' + esc(nom) + '. Para los ríos de tu zona, revisa los <a href="https://www.senamhi.gob.pe/?p=aviso-hidrologico" target="_blank" rel="noopener">avisos hidrológicos del SENAMHI</a>.</p>');
   }
 
   function pronosticoHTML() {
@@ -481,7 +540,7 @@
   }
 
   function prompt(texto) {
-    var ejemplo = JSON.parse(JSON.stringify(PUBLISHED)); delete ejemplo.enlace_app;
+    var ejemplo = JSON.parse(JSON.stringify(PUBLISHED)); delete ejemplo.enlace_app; ejemplo.rios_vigilar = riosLista(ejemplo.rios_vigilar);
     return [
       "Eres comunicador de gestión del riesgo de desastres en el Perú. Convierte el Comunicado Oficial del ENFEN que aparece al final en información clara para toda la población (nivel de lectura de secundaria, frases cortas, sin tecnicismos; si usas un término técnico, explícalo).",
       "Reglas:",
@@ -492,6 +551,7 @@
       "- fecha y proximo_comunicado en formato AAAA-MM-DD. numero como \"NN-AAAA\".",
       "- resumen: 5 frases sencillas. acciones_prioritarias: 3 a 5 acciones concretas para la población, coherentes con lo que prevé el comunicado.",
       "- pronostico_costero: un elemento por mes con las probabilidades (%) de la región Niño 1+2 leídas del gráfico de barras si se adjunta la imagen; claves fria, neutral, debil, moderada, fuerte, extraordinaria (suma ~100). Si no puedes leerlas con seguridad, deja [].",
+      "- rios_vigilar: TODOS los ríos que nombra el comunicado (crecidos, con poca agua o en vigilancia), cada uno como {\"nombre\": \"Rímac\", \"deps\": [\"LIMA\"]} con el o los departamentos por donde corre (claves de la lista del mapa). No agregues ríos que el comunicado no nombra. Si una nota de departamento menciona un río, ese río también va en rios_vigilar.",
       "- impactos: tipo en lluvias, rios, calor, agua, embalses, agricultura, pesca, salud; nivel en alto, medio, bajo, info.",
       "- mapa: niveles \"alto\" o \"medio\" por departamento (claves en MAYÚSCULAS sin tildes, de esta lista: " + Object.keys(NOMBRES_DEP).join(", ") + ") para tres capas: lluvias (lluvias sobre lo normal, ríos crecidos, huaicos), agua (déficit de lluvia, ríos bajos, embalses bajos, racionamiento) y calor (temperaturas sobre lo normal). Omite los departamentos sin señal. notas: una frase por departamento mencionado.",
       "- Equivalencias de regiones: costa norte = TUMBES, PIURA, LAMBAYEQUE, LA LIBERTAD; costa central = ANCASH, LIMA, CALLAO; costa sur = ICA, AREQUIPA, MOQUEGUA, TACNA; sierra norte (occidental) = CAJAMARCA y partes altas de PIURA, LAMBAYEQUE, LA LIBERTAD; sierra central = ANCASH, HUANUCO, PASCO, JUNIN, HUANCAVELICA; sierra sur = AYACUCHO, APURIMAC, CUSCO, AREQUIPA, MOQUEGUA, TACNA, PUNO; selva norte = LORETO, AMAZONAS, SAN MARTIN; selva central = UCAYALI, HUANUCO, PASCO, JUNIN; selva sur = MADRE DE DIOS, CUSCO, PUNO. Un río indica su departamento (p. ej. Rímac → LIMA).",
@@ -516,7 +576,7 @@
       pronostico_central: s(d.pronostico_central),
       impactos: arr(d.impactos).map(function (i) { return { tipo: s(i.tipo), nivel: ["alto", "medio", "bajo", "info"].indexOf(i.nivel) >= 0 ? i.nivel : "info", titulo: s(i.titulo), texto: s(i.texto) }; }),
       mapa: { lluvias: {}, agua: {}, calor: {}, notas: {} },
-      rios_vigilar: arr(d.rios_vigilar).map(s).filter(Boolean),
+      rios_vigilar: riosLista(d.rios_vigilar),
       acciones_prioritarias: arr(d.acciones_prioritarias).map(s).filter(Boolean),
       proximo_comunicado: s(d.proximo_comunicado), fuente_url: /^https:\/\//.test(s(d.fuente_url)) ? s(d.fuente_url) : "https://enfen.imarpe.gob.pe/",
       actualizado: s(d.actualizado) || hoyISO()
