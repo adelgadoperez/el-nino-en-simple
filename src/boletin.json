@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "numero": "21-2026",
-  "fecha": "2026-11-30",
+  "numero": "22-2026",
+  "fecha": "2026-12-14",
   "estado": "alerta_nino",
   "estado_texto": "Alerta de El Niño Costero",
-  "titular_oficial": "La magnitud extraordinaria de El Niño costero continuaría hasta febrero de 2027",
-  "titular_simple": "El mar frente a nuestra costa seguirá extremadamente caliente hasta febrero de 2027",
-  "en_una_frase": "El Niño costero sigue con fuerza extraordinaria. Prepárate para lluvias fuertes y ríos crecidos en el norte, más agua en los ríos de la costa central y sur desde enero, calor récord y oleajes del norte en toda la costa, y menos agua en la sierra sur y el Titicaca.",
+  "titular_oficial": "La magnitud extraordinaria sin precedentes de El Niño costero podría extenderse hasta marzo 2027",
+  "titular_simple": "El mar frente a nuestra costa está más caliente que nunca y seguiría así hasta marzo de 2027",
+  "en_una_frase": "El Niño costero está más fuerte que nunca. Prepárate para lluvias muy fuertes y ríos crecidos en el norte, ríos crecidos en Lima e Ica desde enero, calor récord y oleajes fuertes en la costa, y menos agua en la sierra sur y el Titicaca.",
   "magnitud_actual": "extraordinaria",
   "resumen": [
-    "El mar frente a la costa peruana sigue mucho más caliente de lo normal, y es donde más se calienta en todo el Pacífico.",
-    "El Niño costero (el calentamiento del mar frente al Perú) duraría hasta julio de 2027. Tendría fuerza extraordinaria hasta febrero y fuerza fuerte hasta mayo.",
-    "Hasta el verano de 2027 lloverá más de lo normal en toda la costa y en la sierra norte y central occidental. En la costa norte podría haber lluvias récord.",
-    "Los ríos del norte seguirán crecidos, sobre todo el Tumbes y el Piura. Desde enero también crecerán los ríos Chillón, Rímac, Lurín, Pisco e Ica.",
-    "En la sierra sur y en la Amazonía centro y sur habrá igual o menos lluvia de lo normal. El lago Titicaca seguirá bajo. En toda la costa habrá calor récord y un mar más alto, con oleajes del norte."
+    "El mar sigue más caliente que en cualquier registro anterior, sobre todo frente a la costa peruana.",
+    "El Niño costero (el calentamiento del mar frente al Perú) sería en este verano más intenso que otros eventos extraordinarios. Bajaría a fuerte entre abril y mayo y terminaría entre julio y agosto de 2027.",
+    "Hasta el verano de 2027 lloverá mucho más de lo normal en la costa y en gran parte de la sierra occidental, con posibles lluvias récord en la costa norte.",
+    "Los ríos de Tumbes a Lambayeque seguirán muy crecidos hasta marzo. Desde enero también crecerán los ríos de Lima e Ica.",
+    "En la sierra sur y el Titicaca lloverá igual o menos de lo normal, y habrá poca agua en los ríos. En la costa habrá calor récord, un mar más alto y oleajes fuertes."
   ],
   "pronostico_costero": [
     {
@@ -23,8 +23,8 @@
         "neutral": 0,
         "debil": 0,
         "moderada": 0,
-        "fuerte": 2,
-        "extraordinaria": 98
+        "fuerte": 0,
+        "extraordinaria": 100
       }
     },
     {
@@ -34,8 +34,8 @@
         "neutral": 0,
         "debil": 0,
         "moderada": 0,
-        "fuerte": 20,
-        "extraordinaria": 80
+        "fuerte": 7,
+        "extraordinaria": 93
       }
     },
     {
@@ -45,8 +45,8 @@
         "neutral": 0,
         "debil": 0,
         "moderada": 1,
-        "fuerte": 45,
-        "extraordinaria": 54
+        "fuerte": 34,
+        "extraordinaria": 65
       }
     },
     {
@@ -54,105 +54,72 @@
       "p": {
         "fria": 0,
         "neutral": 0,
-        "debil": 1,
-        "moderada": 8,
-        "fuerte": 49,
-        "extraordinaria": 42
+        "debil": 0,
+        "moderada": 4,
+        "fuerte": 48,
+        "extraordinaria": 48
       }
     },
     {
       "mes": "Abr 2027",
       "p": {
         "fria": 0,
-        "neutral": 2,
-        "debil": 13,
-        "moderada": 21,
-        "fuerte": 34,
-        "extraordinaria": 30
+        "neutral": 1,
+        "debil": 8,
+        "moderada": 18,
+        "fuerte": 40,
+        "extraordinaria": 33
       }
     },
     {
       "mes": "May 2027",
       "p": {
-        "fria": 2,
-        "neutral": 8,
-        "debil": 15,
-        "moderada": 20,
-        "fuerte": 30,
-        "extraordinaria": 25
-      }
-    },
-    {
-      "mes": "Jun 2027",
-      "p": {
-        "fria": 6,
-        "neutral": 14,
-        "debil": 21,
-        "moderada": 24,
-        "fuerte": 20,
-        "extraordinaria": 15
-      }
-    },
-    {
-      "mes": "Jul 2027",
-      "p": {
-        "fria": 13,
-        "neutral": 21,
-        "debil": 25,
-        "moderada": 21,
-        "fuerte": 15,
-        "extraordinaria": 5
-      }
-    },
-    {
-      "mes": "Ago 2027",
-      "p": {
-        "fria": 23,
-        "neutral": 28,
-        "debil": 22,
-        "moderada": 16,
-        "fuerte": 10,
-        "extraordinaria": 1
+        "fria": 1,
+        "neutral": 4,
+        "debil": 10,
+        "moderada": 19,
+        "fuerte": 35,
+        "extraordinaria": 31
       }
     }
   ],
-  "pronostico_central": "En el centro del océano Pacífico (región Niño 3.4) también hay El Niño. Seguiría con fuerza muy fuerte hasta febrero de 2027. Después iría bajando hasta volver a condiciones normales (neutras) durante el otoño.",
+  "pronostico_central": "En el centro del océano Pacífico (región Niño 3.4) también hay El Niño. Seguiría con fuerza muy fuerte hasta enero de 2027. Después iría bajando poco a poco hasta volver a condiciones normales (neutras) desde mayo.",
   "impactos": [
     {
       "tipo": "lluvias",
       "nivel": "alto",
-      "titulo": "Lluvias fuertes, sobre todo en la costa norte",
-      "texto": "Hasta el verano de 2027 lloverá más de lo normal en toda la costa y en la sierra norte y central occidental. Habrá lluvias moderadas a fuertes más seguido, con posibles récords en la costa norte. A inicios del otoño seguirá lloviendo más de lo normal en la costa norte, pero cada vez menos."
+      "titulo": "Lluvias muy fuertes, sobre todo en la costa norte",
+      "texto": "Hasta el verano de 2027 lloverá mucho más de lo normal en la costa y en gran parte de la sierra occidental. Habrá lluvias fuertes y nuevos récords, sobre todo en la costa norte. A inicios del otoño seguirá lloviendo más de lo normal en la costa norte, pero con menos fuerza."
     },
     {
       "tipo": "rios",
       "nivel": "alto",
-      "titulo": "Ríos con más agua de lo normal",
-      "texto": "Seguirán crecidos los ríos Tumbes, Chira, Piura, La Leche y Jequetepeque. El Tumbes y el Piura estarían muy crecidos. Desde enero de 2027 también crecerán los ríos Chillón, Rímac y Lurín (Lima) y los ríos Pisco e Ica (Ica). En la Amazonía norte, los ríos estarían normales."
+      "titulo": "Ríos muy crecidos en la costa",
+      "texto": "Los ríos de la costa norte, desde Tumbes hasta Lambayeque, seguirán muy crecidos hasta marzo. Desde enero de 2027 también crecerán los ríos de la costa central y sur, sobre todo en Lima e Ica. La represa Poechos seguirá soltando agua al río Chira."
     },
     {
       "tipo": "calor",
       "nivel": "alto",
-      "titulo": "Calor récord en toda la costa",
-      "texto": "La temperatura del aire seguirá muy por encima de lo normal en toda la costa. Se esperan nuevos récords de calor en lo que queda de la primavera y en el verano de 2027."
+      "titulo": "Calor récord, sobre todo en la costa",
+      "texto": "La temperatura del aire seguirá muy por encima de lo normal hasta el verano de 2027, sobre todo en la costa. Se esperan nuevos récords de calor."
     },
     {
       "tipo": "agua",
       "nivel": "medio",
-      "titulo": "Menos agua en la sierra sur y la Amazonía centro y sur",
-      "texto": "En la sierra centro oriental y en la sierra sur oriental, incluida la región del Titicaca, lloverá igual o menos de lo normal. Los ríos que llegan al Titicaca tendrán poca agua y el lago no se recuperará. Los ríos Ucayali, Huallaga, Apurímac y Vilcanota tendrían menos agua de lo normal."
+      "titulo": "Menos agua en la sierra sur, el Titicaca y la Amazonía centro y sur",
+      "texto": "En la sierra sur, incluida la zona del lago Titicaca, lloverá igual o menos de lo normal, aunque podría haber lluvias cortas. Los ríos que llegan al Titicaca tendrán mucha menos agua de lo normal. Los ríos Huallaga, Apurímac y Vilcanota también tendrían menos agua."
     },
     {
       "tipo": "embalses",
       "nivel": "info",
-      "titulo": "Represas del norte llenándose",
-      "texto": "Las represas San Lorenzo, Tinajones y Gallito Ciego seguirán subiendo de nivel. La represa Poechos podría soltar mucha agua porque el río Chira está crecido. Las demás represas del país funcionan con normalidad."
+      "titulo": "Represas del norte casi llenas",
+      "texto": "Hacia fin de año, las represas Tinajones y Gallito Ciego podrían llegar cerca de su máxima capacidad. En los próximos días Tinajones llegaría a su nivel normal. Poechos seguirá soltando agua al río Chira. Las represas del centro y sur siguen dando agua sin restricciones."
     },
     {
       "tipo": "pesca",
       "nivel": "info",
       "titulo": "Cambios en la pesca y en el mar",
-      "texto": "La anchoveta seguirá muy cerca de la costa y más profunda de lo normal. Esto afecta cuánta hay, su reproducción y a las aves y mamíferos marinos. En el norte y centro seguirá habiendo machete de hebra, bereche con barbo y pulpo. Habrá perico en el sur, y melva y atunes en toda la costa. El mar estará más alto de lo normal y habrá más oleajes del norte, que pueden dañar zonas e infraestructura de la costa."
+      "texto": "La anchoveta seguirá más profunda de lo normal, lo que afecta a las aves y mamíferos marinos que se alimentan de ella. La samasa se moverá hacia el centro y sur. Habrá perico en el sur, y melva, atunes y picudos en toda la costa. En el norte seguirá habiendo cabrilla, pulpo y navajuela; en el sur, lisa; y machete de hebra en todo el litoral. El mar estará más alto de lo normal y en enero habrá oleajes fuertes, sobre todo del norte. Esto puede causar inundaciones y erosión (desgaste de la arena) en playas planas."
     }
   ],
   "mapa": {
@@ -162,10 +129,10 @@
       "LAMBAYEQUE": "alto",
       "LA LIBERTAD": "alto",
       "CAJAMARCA": "alto",
+      "LIMA": "alto",
+      "ICA": "alto",
       "ANCASH": "medio",
-      "LIMA": "medio",
       "CALLAO": "medio",
-      "ICA": "medio",
       "AREQUIPA": "medio",
       "MOQUEGUA": "medio",
       "TACNA": "medio"
@@ -175,12 +142,7 @@
       "CUSCO": "medio",
       "APURIMAC": "medio",
       "AYACUCHO": "medio",
-      "HUANCAVELICA": "medio",
-      "JUNIN": "medio",
-      "PASCO": "medio",
-      "HUANUCO": "medio",
-      "UCAYALI": "medio",
-      "MADRE DE DIOS": "medio"
+      "HUANUCO": "medio"
     },
     "calor": {
       "TUMBES": "alto",
@@ -196,51 +158,65 @@
       "TACNA": "alto"
     },
     "notas": {
-      "TUMBES": "Río Tumbes muy crecido. Posibles lluvias récord y oleajes del norte.",
-      "PIURA": "Ríos Piura (muy crecido) y Chira crecidos. Poechos podría soltar mucha agua. San Lorenzo sigue subiendo.",
-      "LAMBAYEQUE": "Río La Leche crecido. La represa Tinajones sigue subiendo de nivel.",
-      "LA LIBERTAD": "Río Jequetepeque crecido. Lluvias por encima de lo normal y posibles récords.",
-      "CAJAMARCA": "Sierra norte occidental: lluvias por encima de lo normal. La represa Gallito Ciego sigue subiendo.",
+      "TUMBES": "Ríos muy crecidos hasta marzo. Posibles lluvias récord y oleajes fuertes.",
+      "PIURA": "Ríos muy crecidos hasta marzo. Poechos seguirá soltando agua al río Chira.",
+      "LAMBAYEQUE": "Ríos muy crecidos hasta marzo. La represa Tinajones llegaría a su nivel normal y podría llenarse casi por completo.",
+      "LA LIBERTAD": "Costa norte con lluvias muy por encima de lo normal y posibles récords. Calor muy alto.",
+      "CAJAMARCA": "Sierra occidental con lluvias por encima de lo normal. La represa Gallito Ciego podría llenarse casi por completo.",
       "ANCASH": "Costa y sierra occidental con lluvias por encima de lo normal. Calor muy alto.",
-      "LIMA": "Ríos Chillón, Rímac y Lurín crecidos desde enero de 2027. Calor récord posible.",
+      "LIMA": "Ríos crecidos desde enero de 2027. Calor récord posible y mar más alto.",
       "CALLAO": "Lluvias por encima de lo normal, calor muy alto y mar más alto de lo normal.",
-      "ICA": "Ríos Pisco e Ica crecidos desde enero de 2027. Calor muy alto.",
-      "AREQUIPA": "Costa con lluvias por encima de lo normal y calor muy alto. Sierra oriental con lluvias normales o escasas.",
+      "ICA": "Ríos crecidos desde enero de 2027. Calor muy alto.",
+      "AREQUIPA": "Costa con lluvias por encima de lo normal y calor muy alto. Río Apurímac con menos agua.",
       "MOQUEGUA": "Costa con lluvias por encima de lo normal y calor muy alto.",
       "TACNA": "Costa con lluvias por encima de lo normal y calor muy alto.",
-      "PUNO": "Ríos que llegan al lago Titicaca con poca agua. El lago seguirá bajo.",
-      "CUSCO": "Río Vilcanota con menos agua de lo normal.",
+      "PUNO": "Ríos que llegan al lago Titicaca con mucha menos agua de lo normal.",
+      "CUSCO": "Ríos Vilcanota y Apurímac con menos agua de lo normal.",
       "APURIMAC": "Río Apurímac con menos agua de lo normal.",
-      "AYACUCHO": "Sierra sur oriental: lluvias normales o por debajo de lo normal.",
-      "HUANCAVELICA": "Sierra centro oriental: lluvias normales o por debajo de lo normal.",
-      "JUNIN": "Sierra centro oriental: lluvias normales o por debajo de lo normal.",
-      "PASCO": "Sierra centro oriental: lluvias normales o por debajo de lo normal.",
-      "HUANUCO": "Río Huallaga con menos agua de lo normal.",
-      "UCAYALI": "Río Ucayali con menos agua de lo normal.",
-      "MADRE DE DIOS": "Amazonía sur: ríos por debajo de lo normal."
+      "AYACUCHO": "Sierra sur: lluvias normales o por debajo de lo normal. Río Apurímac con menos agua.",
+      "HUANUCO": "Río Huallaga con menos agua de lo normal."
     }
   },
   "rios_vigilar": [
-    "Tumbes",
-    "Chira",
-    "Piura",
-    "La Leche",
-    "Jequetepeque",
-    "Chillón",
-    "Rímac",
-    "Lurín",
-    "Pisco",
-    "Ica"
+    {
+      "nombre": "Chira",
+      "deps": [
+        "PIURA"
+      ]
+    },
+    {
+      "nombre": "Huallaga",
+      "deps": [
+        "HUANUCO",
+        "SAN MARTIN",
+        "LORETO"
+      ]
+    },
+    {
+      "nombre": "Apurímac",
+      "deps": [
+        "AREQUIPA",
+        "APURIMAC",
+        "CUSCO",
+        "AYACUCHO"
+      ]
+    },
+    {
+      "nombre": "Vilcanota",
+      "deps": [
+        "CUSCO"
+      ]
+    }
   ],
   "acciones_prioritarias": [
     "Si vives en zonas expuestas a lluvias intensas, refuerza tu vivienda y limpia techos, canaletas y desagües.",
-    "Aléjate de cauces de ríos y quebradas. Los ríos del norte siguen crecidos, y desde enero también crecerán el Chillón, Rímac, Lurín, Pisco e Ica.",
-    "Toma agua, busca sombra y cuida a niños y adultos mayores, porque el calor puede batir récords en toda la costa.",
-    "Si vives o trabajas cerca del mar, revisa los Avisos Especiales de Oleajes de la Marina de Guerra del Perú (www.dhn.mil.pe).",
-    "Presta atención a las alertas del SISMATE (mensajes de emergencia al celular) y sigue solo los canales oficiales."
+    "Aléjate de cauces de ríos y quebradas. Los ríos de Tumbes a Lambayeque siguen muy crecidos, y desde enero también crecerán los de Lima e Ica.",
+    "Toma agua, busca sombra y cuida a niños y adultos mayores, porque el calor puede batir récords en la costa.",
+    "Si vives o trabajas cerca del mar, revisa los Avisos Especiales de Oleajes de la Marina de Guerra del Perú (www.dhn.mil.pe), sobre todo en enero.",
+    "Presta atención a las alertas del SISMATE (mensajes de emergencia al celular) y sigue solo los canales oficiales del ENFEN."
   ],
-  "proximo_comunicado": "2026-12-14",
+  "proximo_comunicado": "2026-12-30",
   "fuente_url": "https://enfen.imarpe.gob.pe/",
-  "actualizado": "2026-12-01",
+  "actualizado": "2026-12-17",
   "enlace_app": "https://elnino.drperu-international.com/"
 }
